@@ -1,0 +1,10 @@
+*.Rcheck/
+*.tar.gz
+.Rproj.user/
+.quarto/
+*_files/
+template.pdf
+template.html
+template.typ
+.DS_Store
+._*

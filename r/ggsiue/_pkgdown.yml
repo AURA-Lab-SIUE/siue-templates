@@ -1,0 +1,16 @@
+url: ~
+template:
+  bootstrap: 5
+  bslib:
+    bg: "#FFFFFF"
+    fg: "#000000"
+    primary: "#000000"
+    base_font: {google: "Source Sans 3"}
+    heading_font: {google: "Source Sans 3"}
+reference:
+- title: Colors
+  contents: [siue_colors, siue_grays, siue_pal, siue_seq_pal]
+- title: Scales
+  contents: [scale_color_siue, scale_color_siue_c]
+- title: Theme
+  contents: [theme_siue, siue_font]

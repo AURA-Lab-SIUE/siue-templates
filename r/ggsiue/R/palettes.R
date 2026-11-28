@@ -1,0 +1,72 @@
+#' Categorical palettes
+#'
+#' Two palettes, because a filled mark can take a black outline and a line or
+#' text cannot.
+#'
+#' `"fill"` (bars, areas, boxes, outlined points) has four colors: SIUE Red,
+#' the darkest SIUE presentation gray, Gold, and Gray. Measured with the
+#' 'colorspace' package, the closest pair is 18 CIELAB units apart under
+#' simulated deuteranopia, 26 under protanopia, 32 under tritanopia, and 15 in
+#' grayscale. Gold (2.75:1) and Gray (1.55:1) are below the 3:1 non-text
+#' contrast floor against white (WCAG 2.1 SC 1.4.11), so give filled marks a
+#' black outline.
+#'
+#' `"color"` (lines, unfilled points, text) has three colors, each at least
+#' 3:1 against white: SIUE Red (4.67:1), the darkest gray (12.46:1), and a
+#' middle gray (3.47:1). The closest pair is 36 CIELAB units apart under
+#' deuteranopia, 32 under protanopia, 36 under tritanopia, and 9 in grayscale,
+#' so pair it with linetype or shape.
+#'
+#' Both palettes stop short on purpose. Show more groups with facets
+#' ([ggplot2::facet_wrap()]) or direct labels instead, which also satisfies
+#' WCAG 2.1 SC 1.4.1 (color is never the only cue).
+#'
+#' @param type `"fill"` or `"color"`.
+#' @return A function of `n` that returns `n` hex colors, for use in
+#'   [ggplot2::discrete_scale()].
+#' @examples
+#' siue_pal("fill")(4)
+#' siue_pal("color")(3)
+#' @export
+siue_pal <- function(type = c("fill", "color")) {
+  type <- match.arg(type)
+  cols <- switch(type,
+    fill  = c(siue_colors[["red"]], siue_grays[["gray_900"]],
+              siue_colors[["gold"]], siue_colors[["gray"]]),
+    color = c(siue_colors[["red"]], siue_grays[["gray_900"]],
+              siue_grays[["gray_600"]])
+  )
+  function(n) {
+    if (n > length(cols)) {
+      stop(
+        "The SIUE ", type, " palette has ", length(cols), " colors and this ",
+        "plot needs ", n, ". Show the extra groups with facet_wrap() or ",
+        "direct labels instead of more colors.",
+        call. = FALSE
+      )
+    }
+    cols[seq_len(n)]
+  }
+}
+
+#' Sequential palettes
+#'
+#' `"red"` runs from SIUE Red to a darker red, because the brand guide asks
+#' that gradients using SIUE Red go to a darker color, never a lighter tint
+#' (p. 25). `"gray"` runs along the SIUE presentation grays from the middle
+#' gray to the darkest. Both start at 3:1 or more against white, so the lowest
+#' values stay visible on the theme's white panel.
+#'
+#' @param palette `"red"` or `"gray"`.
+#' @return A function of a number from 0 to 1 that returns a hex color.
+#' @examples
+#' siue_seq_pal("red")(c(0, 0.5, 1))
+#' @export
+siue_seq_pal <- function(palette = c("red", "gray")) {
+  palette <- match.arg(palette)
+  ends <- switch(palette,
+    red  = c(siue_colors[["red"]], "#5C0A13"),
+    gray = c(siue_grays[["gray_600"]], siue_grays[["gray_900"]])
+  )
+  scales::pal_seq_gradient(ends[1], ends[2], space = "Lab")
+}

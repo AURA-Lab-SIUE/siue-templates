@@ -1,0 +1,60 @@
+---
+title: "Flipper Length and Body Mass in Three Penguin Species"
+subtitle: "A sample report in the SIUE document format"
+author: "AURA Lab"
+date: today
+lang: en
+format:
+  siue-typst: default
+  siue-html: default
+knitr:
+  opts_chunk:
+    dev: "ragg_png"
+    echo: false
+    message: false
+    warning: false
+---
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(ggsiue)
+```
+
+## About this template
+
+This document shows the SIUE format on real data: the Palmer penguins measurements that ship with R (Gorman et al., 2014). Replace the text and the code chunks with your own.
+
+The format sets black text on white and one SIUE Red rule under the title. The PDF uses Source Sans 3 for headings and Source Serif 4 for the body; the web page uses Source Sans where it is installed and Arial where it is not. It carries no SIUE logo or signature line.
+
+## Body mass by flipper length
+
+```{r}
+#| label: fig-mass
+#| fig-cap: "Body mass against flipper length, by species."
+#| fig-alt: "Scatter plot of body mass in grams against flipper length in millimeters for three penguin species. Mass rises with flipper length in all three. Gentoo penguins are the largest, with flippers mostly above 210 mm and masses from about 4,000 to 6,300 g; Adelie and Chinstrap overlap at smaller sizes."
+#| fig-width: 6.5
+#| fig-height: 4
+ggplot(penguins, aes(x = flipper_len, y = body_mass, fill = species, shape = species)) +
+  geom_point(na.rm = TRUE, size = 2.2, color = "black", stroke = 0.3) +
+  scale_fill_siue() +
+  scale_shape_manual(values = c(21, 24, 22)) +
+  labs(x = "Flipper length (mm)", y = "Body mass (g)", fill = "Species", shape = "Species") +
+  theme_siue(base_family = siue_font())
+```
+
+@fig-mass uses `scale_fill_siue()` for color and a second cue, point shape, so the species stay distinct without color. The black outline keeps the gold points visible against white.
+
+## Sample size by island
+
+```{r}
+#| label: tbl-count
+#| tbl-cap: "Penguins measured on each island."
+penguins |>
+  count(island, species) |>
+  knitr::kable(col.names = c("Island", "Species", "Penguins"))
+```
+
+## Reference
+
+Gorman, K. B., Williams, T. D., & Fraser, W. R. (2014). Ecological sexual dimorphism and environmental variability within a community of Antarctic penguins (genus *Pygoscelis*). *PLOS ONE, 9*(3), e90081. <https://doi.org/10.1371/journal.pone.0090081>
