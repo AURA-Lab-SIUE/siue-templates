@@ -7,19 +7,43 @@
 siue_font()
 }
 \value{
-A font family name.
+A font family name, or \code{""} for the graphics device's own font.
 }
 \description{
-Returns the first of Source Sans 3, Source Sans Pro, and Arial that is
-installed, or \code{"sans"} when none is. Source Sans is the brand guide's
-digital typeface and is free on Google Fonts; Arial is the guide's named
-fallback for presentations and Office documents (p. 28).
+Picks the font family \code{\link[=theme_siue]{theme_siue()}} uses, so a plot gets the brand guide's
+typeface where the computer has it and a safe fallback where it does not.
+It never stops a plot with a font error.
 }
 \details{
-Pass it to \code{\link[=theme_siue]{theme_siue()}} only when the plot is drawn by a device that reads
-installed fonts, such as 'ragg' (\code{ggsave("plot.png", device = ragg::agg_png)})
-or 'svglite'. Base R's \code{pdf()} device knows only its built-in families and
-stops with "invalid font type" on any other name.
+The order follows the guide (version 092326v6, printed pp. 26 to 28):
+\enumerate{
+\item The family named in \code{options(ggsiue.font = )}, when it is installed
+(upper and lower case do not matter). This is the switch for the guide's
+licensed print faces (URW Grotesk and ITC Slimbach), which this package
+cannot ship.
+\item Source Sans 3, then Source Sans Pro. Source Sans is the guide's digital
+face and is free on Google Fonts.
+\item Arial, the guide's named fallback.
+\item The graphics device's own sans-serif font (\code{""}), when none of those
+is installed.
+}
+
+When the result is not Source Sans, one message per R session says which
+font is in use. The message is skipped while a document is knitting, and
+\code{options(ggsiue.quiet = TRUE)} turns it off.
+
+Base R's \code{pdf()} device, which \code{ggsave("plot.pdf")} uses, cannot embed an
+installed font and normally stops with "invalid font type" on any family it
+does not know. \code{siue_font()} therefore registers the family with the \code{pdf()}
+and \code{postscript()} devices as an alias of Helvetica, so those two devices
+draw the text in Helvetica (a fallback in the guide's web font stack, p. 39)
+and every other device draws the brand font. On Windows it also registers
+the family with the window and bitmap devices. To embed the brand font in a
+PDF, use \code{ggsave("plot.pdf", device = cairo_pdf)}.
+
+These registrations change the session's \code{pdfFonts()}, \code{postscriptFonts()},
+\code{ps.options()}, and (on Windows) \code{windowsFonts()} tables by adding one
+family name. They change no existing entry.
 }
 \examples{
 siue_font()

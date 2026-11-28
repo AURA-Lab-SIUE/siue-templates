@@ -1,6 +1,6 @@
 title: SIUE Document
 author: AURA Lab
-version: 0.0.1
+version: 0.1.0
 quarto-required: ">=1.9.0"
 contributes:
   formats:
@@ -15,11 +15,16 @@ contributes:
       fig-format: png
       fig-dpi: 300
       pdf-standard: ua-1
+      filters:
+        - siue.lua
     html:
       theme:
         - default
         - siue.scss
       toc: true
+      filters:
+        - siue.lua
       embed-resources: true
+      code-overflow: wrap
       fig-format: png
       fig-dpi: 150

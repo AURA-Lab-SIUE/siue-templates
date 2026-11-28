@@ -27,4 +27,15 @@ $endif$
 $if(footer)$
   footer: [$footer$],
 $endif$
+$if(siue-heading-font-typst)$
+  heading-font: $siue-heading-font-typst$,
+$endif$
+$if(siue-body-font-typst)$
+  body-font: $siue-body-font-typst$,
+$endif$
+$if(siue-signature-typst)$
+  signature: $siue-signature-typst$,
+  signature-width: $siue-signature-width-typst$,
+  signature-alt: $siue-signature-alt-typst$,
+$endif$
 )

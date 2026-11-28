@@ -1,6 +1,6 @@
 Package: ggsiue
 Title: 'ggplot2' Theme and Color Scales in the SIUE Palette
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R:
     person("Alex P.", "Leith", , "aleith@siue.edu", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-7330-2153"))
@@ -8,9 +8,11 @@ Description: A 'ggplot2' theme and color scales built from the color palette
     and typefaces in the Southern Illinois University Edwardsville Visual
     Identity Requirements, with accessibility defaults: black or white text,
     categorical colors chosen to stay distinct under the three common forms of
-    color blindness, and sequential scales that only darken (SIUE Red to dark
-    red, or middle gray to dark gray). Contains no SIUE logos, wordmarks, or signature lines. Built by
-    AURA Lab in the Department of Mass Communications.
+    color blindness, and sequential scales that only darken (SIUE Red to a
+    shade of SIUE Red, or middle gray to dark gray). The theme uses the guide's
+    Source Sans typeface where it is installed and falls back to Arial without
+    stopping a plot. Contains no SIUE logos, wordmarks, or signature lines.
+    Built by AURA Lab in the Department of Mass Communications.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -20,9 +22,12 @@ Imports:
     ggplot2 (>= 3.5.0),
     grDevices,
     scales (>= 1.3.0),
-    systemfonts
+    stats,
+    systemfonts,
+    utils
 Suggests:
     ragg,
-    testthat (>= 3.0.0)
+    testthat (>= 3.1.7),
+    withr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1

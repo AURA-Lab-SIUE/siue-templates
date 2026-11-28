@@ -13,11 +13,12 @@ siue_seq_pal(palette = c("red", "gray"))
 A function of a number from 0 to 1 that returns a hex color.
 }
 \description{
-\code{"red"} runs from SIUE Red to a darker red, because the brand guide asks
-that gradients using SIUE Red go to a darker color, never a lighter tint
-(p. 25). \code{"gray"} runs along the SIUE presentation grays from the middle
-gray to the darkest. Both start at 3:1 or more against white, so the lowest
-values stay visible on the theme's white panel.
+\code{"red"} runs from SIUE Red to a shade of SIUE Red (40\% red, 60\% black),
+because the brand guide asks that gradients using SIUE Red go to a darker
+shade, never a lighter tint (p. 25). \code{"gray"} runs between the two SIUE
+presentation grays, from the middle gray to the darkest. Both start at 3:1
+or more against white, so the lowest values stay visible on the theme's
+white panel.
 }
 \examples{
 siue_seq_pal("red")(c(0, 0.5, 1))

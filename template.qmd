@@ -25,7 +25,7 @@ library(ggsiue)
 
 This document shows the SIUE format on real data: the Palmer penguins measurements that ship with R (Gorman et al., 2014). Replace the text and the code chunks with your own.
 
-The format sets black text on white and one SIUE Red rule under the title. The PDF uses Source Sans 3 for headings and Source Serif 4 for the body; the web page uses Source Sans where it is installed and Arial where it is not. It carries no SIUE logo or signature line.
+The format sets black text on white and one SIUE Red rule under the title. The PDF uses Source Sans 3 for headings and Source Serif 4 for the body, and the web page uses Source Sans 3. It shows no SIUE logo or signature line unless you add one, as the README describes.
 
 ## Body mass by flipper length
 
@@ -40,7 +40,7 @@ ggplot(penguins, aes(x = flipper_len, y = body_mass, fill = species, shape = spe
   scale_fill_siue() +
   scale_shape_manual(values = c(21, 24, 22)) +
   labs(x = "Flipper length (mm)", y = "Body mass (g)", fill = "Species", shape = "Species") +
-  theme_siue(base_family = siue_font())
+  theme_siue()
 ```
 
 @fig-mass uses `scale_fill_siue()` for color and a second cue, point shape, so the species stay distinct without color. The black outline keeps the gold points visible against white.

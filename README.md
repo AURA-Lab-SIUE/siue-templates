@@ -2,7 +2,7 @@
 
 An R plotting theme and a Quarto document template in the colors and typefaces of the SIUE Visual Identity Requirements (University Marketing and Communications, version 092326v6, 2026-10-05). Built by AURA Lab in the Department of Mass Communications at Southern Illinois University Edwardsville.
 
-These files carry no SIUE logo, wordmark, or signature line. `BRAND-PENDING-UMC.md` lists what waits on University Marketing and Communications.
+This repository holds no SIUE logo, wordmark, or signature line, and a document made with it shows none unless you add one (see "University signature line" below). `BRAND-PENDING-UMC.md` lists what waits on University Marketing and Communications (UMC).
 
 | Folder | What it is |
 |---|---|
@@ -49,28 +49,89 @@ Use `siue-typst` instead for a PDF.
 
 Set `warning: false` in the chunk options, as `template.qmd` does, to keep "built under R version" warnings out of the document.
 
-## Color rules
+## Colors
 
-| Role | Color | Source |
+Every brand color is the guide's own hex value (printed p. 25).
+
+| Color | Hex | The guide's job for it (p. 25) | Where these templates use it |
+|---|---|---|---|
+| Black | `#000000` | Typography, contrast, and emphasis | All text, axis lines, table rules, and outlines |
+| SIUE Red | `#E5182D` | The accent, used on purpose and not in large areas | The rule under the title, the first data color |
+| Gray | `#CDD0CF` | Secondary information, backgrounds, rules, and supporting graphics | Chart gridlines, page rules, callout title bars, a data color |
+| Gold | `#B9975B` | A supporting accent; its swatch note says it is used mainly for Eddie the Cougar and mascot work | A data color only |
+| White | `#FFFFFF` | Openness and breathing room | Every background |
+
+Two more grays appear, and only as data colors: Dark Gray `#343433` and Middle Gray `#898A89`. They are not in the guide. They come from the color theme of UMC's own PowerPoint template (`general.pptx` on UMC's [Resources for Download](https://www.siue.edu/marketing-and-communications/services/graphic-design/wordmarks-for-download.shtml) page, theme colors Dark 2 and Accent 4, last modified 2026-10-15), whose chart slides draw their series in SIUE Red and those grays. A chart needs dark neutrals, and this is where UMC supplies them.
+
+| Scale | Colors | Why |
 |---|---|---|
-| Text | Black on white | UMC guidance that text is black or white where contrast is a concern |
-| Rules and accents | SIUE Red `#E5182D` | Guide p. 25: red is an accent; 4.67:1 on white |
-| Groups in bars and boxes (`scale_fill_siue()`) | Red, Dark Gray `#343433`, Gold `#B9975B`, Gray `#CDD0CF` | Palette p. 25 plus the darkest gray in UMC's PowerPoint template; distinct under the three common forms of color blindness |
-| Groups in lines and points (`scale_color_siue()`) | Red, Dark Gray `#343433`, Middle Gray `#898A89` | Each at least 3:1 against white, since a line cannot take an outline |
-| Gradients | SIUE Red to dark red, or middle gray to dark gray | Guide p. 25: red gradients go darker, never lighter |
+| Groups in bars and boxes (`scale_fill_siue()`) | Red, Dark Gray, Gold, Gray | Distinct under the three common forms of color blindness |
+| Groups in lines and points (`scale_color_siue()`) | Red, Dark Gray, Middle Gray | Each at least 3:1 against white, since a line cannot take an outline |
+| Gradients (`scale_fill_siue_c()`) | SIUE Red to a shade of SIUE Red (40% red, 60% black), or Middle Gray to Dark Gray | Guide p. 25: gradients from SIUE Red go to a darker shade, never a lighter tint |
 
-Gold and Gray fall below 3:1 against white, so give filled marks in those colors a black outline. Pair color with a second cue (shape, linetype, facets, or direct labels) so a chart reads without color.
+Text is black on white, following UMC's guidance that text is black or white where contrast is a concern. SIUE Red is 4.67:1 against white, so it is never used for text here. Gold and Gray fall below 3:1 against white, so give filled marks in those colors a black outline. Pair color with a second cue (shape, linetype, facets, or direct labels) so a chart reads without color (p. 25: "Never rely on color alone").
+
+Code keeps Quarto's own syntax colors, which are not part of the brand palette.
 
 ## Fonts
 
-Source Sans 3 and Source Serif 4 are the guide's digital typefaces (p. 28). Both use the SIL Open Font License, so the Quarto extension includes them for the PDF format (`_extensions/siue/fonts/`, licenses beside them). The web format uses the guide's system font stack: Source Sans where it is installed, then Arial. In R, `theme_siue(base_family = siue_font())` uses Source Sans or Arial with graphics devices that read installed fonts, such as 'ragg'.
+Source Sans and Source Serif are the guide's digital typefaces (p. 28). Both use the SIL Open Font License, so they ship with the Quarto extension (`_extensions/siue/fonts/`, licenses beside them).
 
-URW Grotesk and ITC Slimbach are licensed typefaces and are not included.
+| Output | Typeface | Fallback named by the guide |
+|---|---|---|
+| PDF (`siue-typst`) | Source Sans 3 for headings, Source Serif 4 for the body, both embedded | Arial and Times New Roman (p. 27) |
+| Web (`siue-html`) | Source Sans 3, embedded in the page | Arial, then Helvetica (the web font stack, p. 39) |
+| Charts (`theme_siue()`) | Source Sans 3 where it is installed on the computer | Arial, then the graphics device's own font |
+
+`theme_siue()` never stops a plot over a font. Where Source Sans 3 is not installed, it uses Arial and says so once per R session. Source Sans 3 is free at [Google Fonts](https://fonts.google.com/specimen/Source+Sans+3); install it and restart R to use it in charts.
+
+Base R's `pdf()` device, which `ggsave("plot.pdf")` uses, cannot embed an installed font. There the chart text is drawn in Helvetica. To embed the brand font in a PDF chart, use `ggsave("plot.pdf", device = cairo_pdf)`.
+
+### The licensed print faces
+
+URW Grotesk and ITC Slimbach are the guide's primary print typefaces (p. 27). They are licensed, so this repository cannot include them. If they are installed on your computer, switch them on with the family names exactly as your font menu lists them:
+
+```r
+options(ggsiue.font = "URW Grotesk T")   # charts, set before theme_siue()
+```
+
+```yaml
+siue-heading-font: "URW Grotesk T"   # Quarto header, PDF and web
+siue-body-font: "ITC Slimbach"
+```
+
+A name that is not installed falls back to Source Sans and Source Serif in the PDF and to Source Sans on the web. A reader of the web page sees your font only if it is installed on their own computer.
+
+## University signature line (optional, off by default)
+
+UMC decides who may use the signature line:
+
+- UMC's [Resources for Download](https://www.siue.edu/marketing-and-communications/services/graphic-design/wordmarks-for-download.shtml) page says "All parties must gain consent to use the SIUE signature line and marks through" UMC.
+- The guide says to use only official artwork that comes directly from UMC, and never to redraw it, alter it, or copy it from another website (pp. 6, 11, and 22). That is why no artwork is in this repository.
+
+When your use is one UMC allows, the Quarto formats can place the signature line for you:
+
+1. Download a signature line file from UMC's Resources for Download page. Choose a version that the page marks for a white background.
+2. Put the file in the same folder as your `.qmd` document.
+3. Add one line to the document's header, with the file's exact name:
+
+```yaml
+siue-signature: "Signature_Left_SIUE_R.png"
+```
+
+The format then puts the signature line at the upper left, above the title, 2.5 inches wide, with nothing beside it and clear space on every side equal to its own height (pp. 8 and 19). It does not recolor, crop, or redraw the file.
+
+- `siue-signature-width: 3in` changes the width. A width under 1.5 inches is refused so the letters stay legible. (The guide asks for a legible size and sets no number, p. 20.)
+- `siue-signature-alt:` changes the text a screen reader speaks. The default is "Southern Illinois University Edwardsville".
+- Remove the line, or write `siue-signature: false`, to turn it off.
+
+Keep the artwork out of any public repository of your own. This one's `.gitignore` skips files named `Signature_*`.
 
 ## Accessibility
 
 - The PDF format writes a tagged PDF and checks it against PDF/UA-1 as it builds, so a missing title, a skipped heading level, or a figure with no alt text stops the render. Give every figure a `fig-alt`.
-- Every text color in the R theme clears 5:1 against its background.
+- Every text color in the R theme and the web format clears 5:1 against its background, above the WCAG 2.1 AA minimum of 4.5:1 that the guide requires (p. 25).
+- Long code lines wrap in the web format, so no code block needs sideways scrolling.
 
 ## License
 

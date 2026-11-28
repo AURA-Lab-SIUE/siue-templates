@@ -1,4 +1,6 @@
 *.Rcheck/
+r/ggsiue/tests/testthat/_problems/
+r/ggsiue/tests/testthat/testthat-problems.rds
 *.tar.gz
 .Rproj.user/
 .quarto/
@@ -7,4 +9,10 @@ template.pdf
 template.html
 template.typ
 .DS_Store
+# Official SIUE artwork comes from UMC and is never committed here.
+Signature_*
+SIUE-COUGARS_*
+SIUE_COUGARS_*
+Cougar_Logo_*
+Cougars_Logo_*
 ._*

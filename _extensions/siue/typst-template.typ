@@ -1,13 +1,27 @@
 // SIUE document layout for Quarto's Typst output.
-// Palette and type follow the SIUE Visual Identity Requirements (v6, pp. 25-29):
-// text is black, SIUE Red appears only as a rule, and the faces are
-// Source Sans 3 (headings) and Source Serif 4 (body), both SIL OFL.
-// No SIUE logo, wordmark, or signature line is drawn (see BRAND-PENDING-UMC.md).
+// Palette and type follow the SIUE Visual Identity Requirements (v6, printed
+// pp. 25-29): text is black, SIUE Red appears only as a rule, Gray fills
+// callout title bars, and the faces are Source Sans 3 (headings) and Source
+// Serif 4 (body), both SIL OFL, with the guide's fallbacks, Arial and Times
+// New Roman. Code blocks keep Quarto's own syntax highlighting.
+// No SIUE artwork ships with this format. The University signature line is
+// drawn only when the document names a file from University Marketing and
+// Communications (siue-signature:). See BRAND-PENDING-UMC.md.
 
 #let siue-red = rgb("#E5182D")
+#let siue-gray = rgb("#CDD0CF")
 #let siue-ink = rgb("#000000")
-#let sans = ("Source Sans 3", "Arial")
-#let serif = ("Source Serif 4", "Times New Roman")
+
+// Callouts in brand colors only: black rule and icon, Gray title bar.
+#let quarto-callout = callout
+#let callout(body: [], title: "Callout", background_color: none, icon: none, icon_color: none, body_background_color: white) = quarto-callout(
+  body: body,
+  title: title,
+  background_color: siue-gray,
+  icon: icon,
+  icon_color: siue-ink,
+  body_background_color: white,
+)
 
 #let siue-doc(
   title: none,
@@ -18,8 +32,20 @@
   lang: "en",
   fontsize: 12pt,
   footer: none,
+  heading-font: none,
+  body-font: none,
+  signature: none,
+  signature-width: 2.5in,
+  signature-alt: "Southern Illinois University Edwardsville",
   body,
 ) = {
+  // The guide's digital faces, then its named fallbacks. A font the reader
+  // has installed (the licensed print faces) can be put in front.
+  let sans = ("Source Sans 3", "Arial")
+  let serif = ("Source Serif 4", "Times New Roman")
+  if heading-font != none { sans = (heading-font,) + sans }
+  if body-font != none { serif = (body-font,) + serif }
+
   // PDF/UA-1 needs a real document title, so a missing one stops the build.
   assert(title != none, message: "The siue format needs a title: line in the YAML header.")
   set document(title: title)
@@ -51,6 +77,22 @@
   show figure.caption: set text(font: sans, size: 0.85em)
   show table.cell.where(y: 0): set text(font: sans, weight: "bold")
   set table(stroke: (x, y) => if y == 0 { (bottom: 0.8pt + siue-ink) } else { none })
+
+  // University signature line: official artwork only, upper left, alone, with
+  // clear space on every side equal to its own height (guide, printed pp. 6,
+  // 8, and 19). The page margin is the clear space above and to the left.
+  if signature != none {
+    assert(signature-width >= 1.5in,
+      message: "Keep the signature line at least 1.5in wide so its letters stay legible.")
+    let mark = image(signature, width: signature-width, alt: signature-alt)
+    context {
+      let x = measure(mark).height
+      assert(x <= 1in,
+        message: "The signature line is taller than the page margin, so its clear space would be short. Use a smaller siue-signature-width.")
+      // The extra 12pt keeps the title's tallest letters out of the clear space.
+      block(width: 100%, above: 0pt, below: x + 12pt, mark)
+    }
+  }
 
   if title != none {
     block(width: 100%, below: 1.6em, {

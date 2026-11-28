@@ -19,7 +19,7 @@ text cannot.
 }
 \details{
 \code{"fill"} (bars, areas, boxes, outlined points) has four colors: SIUE Red,
-the darkest SIUE presentation gray, Gold, and Gray. Measured with the
+the darker SIUE presentation gray, Gold, and Gray. Measured with the
 'colorspace' package, the closest pair is 18 CIELAB units apart under
 simulated deuteranopia, 26 under protanopia, 32 under tritanopia, and 15 in
 grayscale. Gold (2.75:1) and Gray (1.55:1) are below the 3:1 non-text
@@ -27,8 +27,8 @@ contrast floor against white (WCAG 2.1 SC 1.4.11), so give filled marks a
 black outline.
 
 \code{"color"} (lines, unfilled points, text) has three colors, each at least
-3:1 against white: SIUE Red (4.67:1), the darkest gray (12.46:1), and a
-middle gray (3.47:1). The closest pair is 36 CIELAB units apart under
+3:1 against white: SIUE Red (4.67:1) and the two SIUE presentation grays
+(12.46:1 and 3.47:1). See \link{siue_grays} for where the grays come from. The closest pair is 36 CIELAB units apart under
 deuteranopia, 32 under protanopia, 36 under tritanopia, and 9 in grayscale,
 so pair it with linetype or shape.
 

@@ -1,7 +1,15 @@
 #' SIUE brand colors
 #'
 #' The four colors of the SIUE primary palette (Visual Identity Requirements,
-#' version 092326v6, 2026-10-05, printed page 25) plus white.
+#' version 092326v6, 2026-10-05, printed page 25) plus white, which the same
+#' page names as the color that gives a layout "openness and breathing room."
+#' Each hex value is the guide's own.
+#'
+#' The guide gives each color a job (p. 25): Black is for typography; SIUE Red
+#' is the accent, used on purpose and not in large areas; Gray is for secondary
+#' information, backgrounds, rules, and supporting graphics; Gold is a
+#' supporting accent, and its swatch note says it is used mainly for Eddie the
+#' Cougar and other mascot work.
 #'
 #' Only black and white carry text. SIUE Red is 4.67:1 against white, which
 #' passes WCAG 2.1 AA for text with no margin, so the theme keeps red for marks,
@@ -25,25 +33,34 @@ siue_colors <- c(
 
 #' SIUE presentation grays
 #'
-#' The neutral ramp from the theme of University Marketing and Communications'
-#' official PowerPoint template (`general.pptx`, theme colors Dark 2, Accent 2
-#' to Accent 6, and Light 2). UMC's own chart slides pair SIUE Red with these
-#' grays, which is the treatment the scales in this package follow.
+#' Two supporting grays for data, taken from the color theme of University
+#' Marketing and Communications' official PowerPoint template (`general.pptx`,
+#' theme colors Dark 2 and Accent 4). They are not in the brand guide's
+#' palette. They are here because a chart needs dark neutrals that the palette
+#' does not have, and UMC's own template is where UMC supplies them: its chart
+#' slides draw their series in SIUE Red and the theme's grays.
 #'
-#' @format A named character vector of seven hex colors, darkest first.
+#' The package uses them only as data colors, never for text, rules, or
+#' backgrounds.
+#'
+#' @format A named character vector of two hex colors, darkest first.
 #' @source `siue.edu/marketing-and-communications/services/graphic-design/img/powerpoint/general.pptx`,
-#'   file `ppt/theme/theme1.xml`, last modified 2026-10-15.
+#'   file `ppt/theme/theme1.xml`, last modified 2026-10-15. Linked from UMC's
+#'   Resources for Download page.
 #' @examples
 #' siue_grays
 #' @export
 siue_grays <- c(
-  gray_900 = "#343433",  # 12.46:1 vs white
-  gray_800 = "#4B4C4B",  #  8.63:1
-  gray_700 = "#6D6E6C",  #  5.13:1
-  gray_600 = "#898A89",  #  3.47:1
-  gray_500 = "#A9AAA8",  #  2.33:1
-  gray_400 = "#CACBCA",  #  1.63:1
-  gray_300 = "#E3E3E2"   #  1.28:1
+  gray_900 = "#343433",  # Dark 2, 12.46:1 vs white
+  gray_600 = "#898A89"   # Accent 4, 3.47:1 vs white
+)
+
+# The dark end of the red sequential scale: a shade of SIUE Red (40% red, 60%
+# black, mixed in sRGB). The guide asks that gradients from SIUE Red go "to a
+# darker shade rather than a lighter tint" (p. 25) and names no second color.
+siue_red_shade <- grDevices::rgb(
+  t(round(grDevices::col2rgb(siue_colors[["red"]]) * 0.4)),
+  maxColorValue = 255
 )
 
 # Contrast ratio between two colors (WCAG 2.1 relative luminance).

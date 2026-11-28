@@ -4,7 +4,7 @@
 #' text cannot.
 #'
 #' `"fill"` (bars, areas, boxes, outlined points) has four colors: SIUE Red,
-#' the darkest SIUE presentation gray, Gold, and Gray. Measured with the
+#' the darker SIUE presentation gray, Gold, and Gray. Measured with the
 #' 'colorspace' package, the closest pair is 18 CIELAB units apart under
 #' simulated deuteranopia, 26 under protanopia, 32 under tritanopia, and 15 in
 #' grayscale. Gold (2.75:1) and Gray (1.55:1) are below the 3:1 non-text
@@ -12,8 +12,8 @@
 #' black outline.
 #'
 #' `"color"` (lines, unfilled points, text) has three colors, each at least
-#' 3:1 against white: SIUE Red (4.67:1), the darkest gray (12.46:1), and a
-#' middle gray (3.47:1). The closest pair is 36 CIELAB units apart under
+#' 3:1 against white: SIUE Red (4.67:1) and the two SIUE presentation grays
+#' (12.46:1 and 3.47:1). See [siue_grays] for where the grays come from. The closest pair is 36 CIELAB units apart under
 #' deuteranopia, 32 under protanopia, 36 under tritanopia, and 9 in grayscale,
 #' so pair it with linetype or shape.
 #'
@@ -51,11 +51,12 @@ siue_pal <- function(type = c("fill", "color")) {
 
 #' Sequential palettes
 #'
-#' `"red"` runs from SIUE Red to a darker red, because the brand guide asks
-#' that gradients using SIUE Red go to a darker color, never a lighter tint
-#' (p. 25). `"gray"` runs along the SIUE presentation grays from the middle
-#' gray to the darkest. Both start at 3:1 or more against white, so the lowest
-#' values stay visible on the theme's white panel.
+#' `"red"` runs from SIUE Red to a shade of SIUE Red (40% red, 60% black),
+#' because the brand guide asks that gradients using SIUE Red go to a darker
+#' shade, never a lighter tint (p. 25). `"gray"` runs between the two SIUE
+#' presentation grays, from the middle gray to the darkest. Both start at 3:1
+#' or more against white, so the lowest values stay visible on the theme's
+#' white panel.
 #'
 #' @param palette `"red"` or `"gray"`.
 #' @return A function of a number from 0 to 1 that returns a hex color.
@@ -65,7 +66,7 @@ siue_pal <- function(type = c("fill", "color")) {
 siue_seq_pal <- function(palette = c("red", "gray")) {
   palette <- match.arg(palette)
   ends <- switch(palette,
-    red  = c(siue_colors[["red"]], "#5C0A13"),
+    red  = c(siue_colors[["red"]], siue_red_shade),
     gray = c(siue_grays[["gray_600"]], siue_grays[["gray_900"]])
   )
   scales::pal_seq_gradient(ends[1], ends[2], space = "Lab")

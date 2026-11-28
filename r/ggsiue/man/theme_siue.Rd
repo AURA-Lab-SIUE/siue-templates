@@ -4,22 +4,25 @@
 \alias{theme_siue}
 \title{SIUE ggplot2 theme}
 \usage{
-theme_siue(base_size = 12, base_family = "")
+theme_siue(base_size = 12, base_family = siue_font())
 }
 \arguments{
 \item{base_size}{Base font size in points. Default 12.}
 
-\item{base_family}{Font family. The default, \code{""}, is the graphics device's
-own sans-serif font, which works on every device. Use
-\code{base_family = siue_font()} with a device that reads installed fonts.}
+\item{base_family}{Font family. The default, \code{\link[=siue_font]{siue_font()}}, is the brand
+guide's Source Sans where it is installed, then Arial, then the graphics
+device's own font. Any family named here is made safe for \code{pdf()} in the
+same way, so \code{ggsave("plot.pdf")} does not stop on it. Use \code{""} for the
+device's own font.}
 }
 \value{
 A \code{\link[ggplot2:theme]{ggplot2::theme()}} object.
 }
 \description{
-A light theme with black text on white, faint gray gridlines, and a
-left-aligned title, following the brand guide's rule that text is black or
-white and red is an accent. The theme draws no logo or wordmark.
+A light theme with black text on white, gridlines in the brand guide's
+Gray, and a left-aligned title. It follows the guide's color jobs (p. 25):
+Black for typography, Gray for rules, and SIUE Red left to the data as the
+accent. The theme draws no logo or wordmark.
 }
 \examples{
 library(ggplot2)

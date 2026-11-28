@@ -1,30 +1,54 @@
 /*-- scss:defaults --*/
-// SIUE Visual Identity Requirements v6, pp. 25-29 and p. 39.
-// Text is black; SIUE Red is for rules and accents; links are underlined black.
+// SIUE Visual Identity Requirements v6, printed pp. 25-29 and p. 39.
+// Every color below is one of the guide's four (p. 25) or white.
+// Text is black; SIUE Red is the accent, used for rules; Gray is for rules
+// and backgrounds; links are underlined black (p. 39). Code blocks keep
+// Quarto's own syntax colors, which are not part of the brand palette.
 $siue-red: #E5182D;
 $siue-gold: #B9975B;
 $siue-gray: #CDD0CF;
-$siue-gray-300: #E3E3E2;
+$siue-black: #000000;
 
 $body-bg: #FFFFFF;
-$body-color: #000000;
-$headings-color: #000000;
-$link-color: #000000;
+$body-color: $siue-black;
+$headings-color: $siue-black;
+$link-color: $siue-black;
 $link-decoration: underline;
-$primary: #000000;
+$primary: $siue-black;
+// The guide's web font stack (p. 39), led by the current name of Source Sans.
 $font-family-sans-serif: "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif;
 $font-family-base: $font-family-sans-serif;
 $headings-font-family: $font-family-sans-serif;
+$headings-font-weight: 700;
 $toc-active-border: $siue-red;
-$code-color: #000000;
-$code-bg: $siue-gray-300;
+$toc-inactive-border: $siue-gray;
+$border-color: $siue-gray;
+$table-border-color: $siue-gray;
+$table-striped-bg: transparent;
+$code-color: $siue-black;
+$code-bg: $siue-gray;
+$callout-color-note: $siue-black;
+$callout-color-tip: $siue-black;
+$callout-color-caution: $siue-black;
+$callout-color-warning: $siue-black;
+$callout-color-important: $siue-black;
 
 /*-- scss:rules --*/
-// No @font-face: the guide says live web content relies on system fonts (p. 26),
-// so the stack above falls back to Arial where Source Sans is not installed.
-h1, h2, h3 { font-weight: 700; }
+// Source Sans 3 is embedded by siue.lua (siue-fonts.css), so the page shows
+// the brand face on every computer. Arial is the fallback.
 #title-block-header { border-bottom: 3px solid $siue-red; padding-bottom: 0.75rem; margin-bottom: 1.5rem; }
 a:hover, a:focus { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid #000000; outline-offset: 2px; }
-.table > thead > tr > th { border-bottom: 2px solid #000000; }
-blockquote { border-left: 4px solid $siue-gold; padding-left: 1rem; }
+:focus-visible { outline: 3px solid $siue-black; outline-offset: 2px; }
+h2 { border-bottom-color: $siue-gray; }
+.table, .table > :not(caption) > * > * { border-color: $siue-gray; }
+.table > thead, .table > thead > tr > th { border-bottom: 2px solid $siue-black; }
+blockquote, .blockquote, blockquote p { color: $siue-black; }
+figcaption, caption, .figure-caption, .quarto-float-caption, .table > caption { color: $siue-black; }
+blockquote { border-left: 4px solid $siue-gray; padding-left: 1rem; }
+// Callouts: black rule and icon, Gray title bar and border, black text.
+div.callout { border-color: $siue-gray; border-left-color: $siue-black; color: $siue-black; }
+div.callout.callout-style-default > .callout-header { background-color: $siue-gray; color: $siue-black; }
+// Optional University signature line (siue-signature:). Upper left, alone,
+// with clear space set by siue.lua from the file's own height (pp. 8 and 19).
+.siue-signature { background: #FFFFFF; line-height: 0; text-align: left; }
+.siue-signature img { height: auto; max-width: 100%; }
