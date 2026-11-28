@@ -20,5 +20,6 @@ contributes:
         - default
         - siue.scss
       toc: true
+      embed-resources: true
       fig-format: png
       fig-dpi: 150

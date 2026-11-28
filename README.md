@@ -47,6 +47,8 @@ format: siue-html
 
 Use `siue-typst` instead for a PDF.
 
+Set `warning: false` in the chunk options, as `template.qmd` does, to keep "built under R version" warnings out of the document.
+
 ## Color rules
 
 | Role | Color | Source |
