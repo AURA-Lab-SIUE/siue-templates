@@ -1,19 +1,84 @@
-# PowerPoint: plan, not yet built
+# Slides and posters
 
-UMC already publishes official PowerPoint templates on its Resources for Download page: `general.pptx` (modified 2026-10-15) and `general-2.pptx` (modified 2026-01-09). AURA Lab should build on them, not offer a rival deck.
+## Slides: start from UMC's PowerPoint template
 
-## What a PowerPoint user needs
+University Marketing and Communications (UMC) publishes SIUE's PowerPoint template on its [Resources for Download](https://www.siue.edu/marketing-and-communications/services/graphic-design/wordmarks-for-download.shtml) page in two versions:
 
-Nothing from AURA Lab. They download UMC's `general.pptx` and use it as UMC's instructions say.
+| Link on UMC's page | File | Last changed |
+|---|---|---|
+| General - Option 1 | `general.pptx` | 2026-10-15 |
+| General - Option 2 | `general-2.pptx` | 2026-01-09 |
 
-## What a Quarto user needs
+Use Option 1. It is the newer file, and the only one changed since the brand guide's 2026-10-05 revision. Both share one color theme and the same 43 layouts.
 
-Quarto writes PowerPoint through pandoc, which looks for seven layouts by name: Title Slide, Title and Content, Section Header, Two Content, Comparison, Content with Caption, and Blank. UMC's `general.pptx` has 43 layouts under other names ("Top Bar Blank", "Spotlight Left", and so on). Tested 2026-11-28 with pandoc 3.9: all seven were reported missing and every slide fell back to pandoc's plain default layouts, so the output did not look like UMC's deck.
+This repository does not include either file. They hold the University signature line, and the brand guide says SIUE artwork comes directly from UMC (p. 11). Download the file from UMC's page.
 
-Making it work means adding or renaming seven layouts in UMC's slide master. UMC's own instruction slide says "Do not modify the master slides, only inserted slides," and the file carries the signature line. So the Quarto-ready copy needs UMC's approval, or UMC builds it.
+What UMC's template sets:
 
-## Proposed route
+- **Font:** Arial, for headings and body.
+- **Colors:** SIUE Red first, then grays. Charts in the template draw their series in that order.
+- **Signature line:** already placed by UMC, in the red bar at the top of most layouts or on a red tag in a corner. Leave it where UMC put it.
+- **One rule,** from the template's first slide: "Do not modify the master slides, only inserted slides."
 
-1. Ask UMC whether it will approve, or produce, a copy of `general.pptx` with the seven pandoc layout names mapped onto its existing designs.
-2. Until then, PowerPoint users use UMC's file directly. The `siue` extension has document formats only (PDF and web); a slide format is not built.
-3. Charts for either deck come from the `ggsiue` R package, whose palette follows the chart colors in UMC's deck (SIUE Red first, then grays).
+### Make a starter deck with R
+
+`make-deck.R` builds a five-slide deck on UMC's own layouts: a cover, an outline, a chart made with `ggsiue`, a two-column slide, and a closing slide. It reads UMC's file and writes a new one. It does not change UMC's file, its master slides, its layouts, or its artwork.
+
+1. Download "General - Option 1" from UMC's Resources for Download page. The file is named `general.pptx`.
+2. Put `general.pptx` and `make-deck.R` in the same folder, and open that folder in VS Code.
+3. Install the packages once, from the R console:
+
+   ```r
+   install.packages(c("officer", "ggplot2", "remotes"))
+   remotes::install_github("AURA-Lab-SIUE/siue-templates", subdir = "r/ggsiue")
+   ```
+
+4. Open `make-deck.R`, change the four lines under "Change these", and run the whole script.
+5. Open the new file, `my-deck.pptx`, in PowerPoint, and edit the slides there.
+
+The script stops if `my-deck.pptx` is already in the folder, so it cannot replace a deck you have edited. To make another starter deck, rename the first one.
+
+For any other chart that goes on a slide, set the font to Arial and make the text large enough to read from the back of a room:
+
+```r
+library(ggplot2)
+library(ggsiue)
+options(ggsiue.font = "Arial")
+
+ggplot(penguins, aes(x = species, fill = species)) +
+  geom_bar(color = "black") +
+  scale_fill_siue() +
+  theme_siue(base_size = 20)
+```
+
+### Quarto slides are not offered
+
+Quarto writes PowerPoint through pandoc, which looks for seven layouts by name (Title Slide, Title and Content, Section Header, Two Content, Comparison, Content with Caption, and Blank). UMC's template uses other names, so pandoc falls back to its own plain layouts (tested 2026-11-28 with pandoc 3.9). Renaming UMC's layouts would change the master slides, which UMC's rule forbids. The R script above works with UMC's layouts as they are.
+
+## Poster: 36 by 48 inches
+
+`siue-poster-36x48.pptx` is a research poster starter from AURA Lab: 48 inches wide and 36 inches tall, four columns, and a heading bar for each section. Open it in PowerPoint and type over the prompts.
+
+- **Size and columns** follow the 36 by 48 inch sheet from ITS Production Services, which prints student posters ([Student Poster Printing](https://kb.siue.edu/page.php?id=78504)). ITS asks for text of at least 24 points and headings of at least 36 points; the starter uses 32 and 54.
+- **Colors and font** follow the brand guide (p. 25) and UMC's PowerPoint template: Arial, black text on white, white text on Dark Gray heading bars, and one SIUE Red rule under the title. The file's color theme lists SIUE Red and the grays of UMC's PowerPoint theme, so a shape or chart added in PowerPoint starts in those colors.
+- **The title** has room for two lines. A longer title shrinks to fit when you type it in PowerPoint.
+- **No SIUE logo or signature line** is in the file. UMC decides who may use the signature line; see "University signature line" in the main README.
+
+Make a chart for the poster 22 inches wide and 14 inches tall, with text as large as the poster's own:
+
+```r
+library(ggplot2)
+library(ggsiue)
+options(ggsiue.font = "Arial")
+
+chart <- ggplot(penguins, aes(x = species, fill = species)) +
+  geom_bar(color = "black") +
+  scale_fill_siue() +
+  theme_siue(base_size = 32)
+
+ggsave("chart.png", chart, width = 22, height = 14, dpi = 300)
+```
+
+Before you send the poster to print, save it as a PDF (File, then Save As, then PDF) and check the PDF at full size.
+
+`build-poster.py` is the script that made the poster file, kept here so the file can be rebuilt.

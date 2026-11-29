@@ -18,8 +18,8 @@ scale_fill_siue(...)
 }
 \description{
 Use \code{scale_fill_siue()} for bars, areas, boxes, and filled points, and give
-those marks a black outline (\code{color = "black"}): Gold and Gray are below the
-3:1 non-text contrast floor against white, and the outline keeps each mark's
+those marks a black outline (\code{color = "black"}): Gray is below the 3:1
+non-text contrast floor against white, and the outline keeps each mark's
 edge visible. Use \code{scale_color_siue()} for lines, unfilled points, and text;
 its three colors each clear 3:1 against white. See \code{\link[=siue_pal]{siue_pal()}}.
 }

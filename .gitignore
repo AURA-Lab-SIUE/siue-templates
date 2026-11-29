@@ -16,3 +16,12 @@ SIUE_COUGARS_*
 Cougar_Logo_*
 Cougars_Logo_*
 ._*
+
+# UMC's PowerPoint template and decks made from it hold the signature line.
+# Download the template from UMC; do not commit it or a deck made from it.
+# The poster is the only PowerPoint file kept here.
+*.pptx
+!pptx/siue-poster-36x48.pptx
+
+# Python leaves this beside build-poster.py.
+__pycache__/

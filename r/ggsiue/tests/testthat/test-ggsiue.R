@@ -32,6 +32,12 @@ test_that("the categorical palettes use only approved colors", {
   expect_true(all(toupper(siue_pal("color")(3)) %in% approved))
 })
 
+test_that("the fill palette is red then three grays, with no gold", {
+  expect_identical(toupper(siue_pal("fill")(4)),
+                   c("#E5182D", "#343433", "#898A89", "#CDD0CF"))
+  expect_false(toupper(siue_colors[["gold"]]) %in% toupper(siue_pal("fill")(4)))
+})
+
 test_that("the categorical palettes refuse one color too many", {
   expect_error(siue_pal("fill")(5), "facet_wrap")
   expect_error(siue_pal("color")(4), "facet_wrap")

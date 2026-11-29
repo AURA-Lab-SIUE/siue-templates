@@ -43,7 +43,7 @@ ggplot(penguins, aes(x = flipper_len, y = body_mass, fill = species, shape = spe
   theme_siue()
 ```
 
-@fig-mass uses `scale_fill_siue()` for color and a second cue, point shape, so the species stay distinct without color. The black outline keeps the gold points visible against white.
+@fig-mass uses `scale_fill_siue()` for color and a second cue, point shape, so the species stay distinct without color. The black outline keeps each point's edge clear against white.
 
 ## Sample size by island
 

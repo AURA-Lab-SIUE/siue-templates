@@ -1,15 +1,15 @@
 # SIUE templates from AURA Lab
 
-An R plotting theme and a Quarto document template in the colors and typefaces of the SIUE Visual Identity Requirements (University Marketing and Communications, version 092326v6, 2026-10-05). Built by AURA Lab in the Department of Mass Communications at Southern Illinois University Edwardsville.
+An R plotting theme, a Quarto document template, a slide deck starter, and a research poster in the colors and typefaces of the SIUE Visual Identity Requirements (University Marketing and Communications, version 092326v6, 2026-10-05). Built by AURA Lab in the Department of Mass Communications at Southern Illinois University Edwardsville.
 
-This repository holds no SIUE logo, wordmark, or signature line, and a document made with it shows none unless you add one (see "University signature line" below). `BRAND-PENDING-UMC.md` lists what waits on University Marketing and Communications (UMC).
+This repository holds no SIUE logo, wordmark, or signature line. A document or poster made with it shows none unless you add one (see "University signature line" below), and a slide deck shows the signature line only where UMC's own PowerPoint template places it. `BRAND-PENDING-UMC.md` lists what waits on University Marketing and Communications (UMC).
 
 | Folder | What it is |
 |---|---|
 | `r/ggsiue/` | R package: `theme_siue()`, `scale_fill_siue()`, `scale_color_siue()`, two continuous scales, and the palette |
 | `_extensions/siue/` | Quarto extension with a web format (`siue-html`) and a PDF format (`siue-typst`) |
 | `template.qmd` | A sample document that uses both |
-| `pptx/` | Notes on PowerPoint; no file yet |
+| `pptx/` | Slides and posters: an R script that starts a deck from UMC's own PowerPoint template, and a 36 by 48 inch poster file (`pptx/README.md`) |
 
 ## Install
 
@@ -58,18 +58,18 @@ Every brand color is the guide's own hex value (printed p. 25).
 | Black | `#000000` | Typography, contrast, and emphasis | All text, axis lines, table rules, and outlines |
 | SIUE Red | `#E5182D` | The accent, used on purpose and not in large areas | The rule under the title, the first data color |
 | Gray | `#CDD0CF` | Secondary information, backgrounds, rules, and supporting graphics | Chart gridlines, page rules, callout title bars, a data color |
-| Gold | `#B9975B` | A supporting accent; its swatch note says it is used mainly for Eddie the Cougar and mascot work | A data color only |
+| Gold | `#B9975B` | A supporting accent; its swatch note says it is used mainly for Eddie the Cougar and mascot work | Not used by default; in the R package as `siue_colors[["gold"]]` |
 | White | `#FFFFFF` | Openness and breathing room | Every background |
 
-Two more grays appear, and only as data colors: Dark Gray `#343433` and Middle Gray `#898A89`. They are not in the guide. They come from the color theme of UMC's own PowerPoint template (`general.pptx` on UMC's [Resources for Download](https://www.siue.edu/marketing-and-communications/services/graphic-design/wordmarks-for-download.shtml) page, theme colors Dark 2 and Accent 4, last modified 2026-10-15), whose chart slides draw their series in SIUE Red and those grays. A chart needs dark neutrals, and this is where UMC supplies them.
+Two more grays appear as data colors: Dark Gray `#343433` and Middle Gray `#898A89`. Dark Gray is also the heading bar on the poster, behind white text. They are not in the guide. They come from the color theme of UMC's own PowerPoint template (`general.pptx` on UMC's [Resources for Download](https://www.siue.edu/marketing-and-communications/services/graphic-design/wordmarks-for-download.shtml) page, theme colors Dark 2 and Accent 4, last modified 2026-10-15), whose chart slides draw their series in SIUE Red and those grays. A chart needs dark neutrals, and this is where UMC supplies them.
 
 | Scale | Colors | Why |
 |---|---|---|
-| Groups in bars and boxes (`scale_fill_siue()`) | Red, Dark Gray, Gold, Gray | Distinct under the three common forms of color blindness |
+| Groups in bars and boxes (`scale_fill_siue()`) | Red, Dark Gray, Middle Gray, Gray | Red first and grays after, as in UMC's PowerPoint charts; distinct under the three common forms of color blindness |
 | Groups in lines and points (`scale_color_siue()`) | Red, Dark Gray, Middle Gray | Each at least 3:1 against white, since a line cannot take an outline |
 | Gradients (`scale_fill_siue_c()`) | SIUE Red to a shade of SIUE Red (40% red, 60% black), or Middle Gray to Dark Gray | Guide p. 25: gradients from SIUE Red go to a darker shade, never a lighter tint |
 
-Text is black on white, following UMC's guidance that text is black or white where contrast is a concern. SIUE Red is 4.67:1 against white, so it is never used for text here. Gold and Gray fall below 3:1 against white, so give filled marks in those colors a black outline. Pair color with a second cue (shape, linetype, facets, or direct labels) so a chart reads without color (p. 25: "Never rely on color alone").
+Text is black on white (white on Dark Gray in the poster's heading bars), following UMC's guidance that text is black or white where contrast is a concern. SIUE Red is 4.67:1 against white, so it is never used for text here. Gray falls below 3:1 against white, so give filled marks a black outline. Pair color with a second cue (shape, linetype, facets, or direct labels) so a chart reads without color (p. 25: "Never rely on color alone").
 
 Code keeps Quarto's own syntax colors, which are not part of the brand palette.
 
@@ -82,8 +82,9 @@ Source Sans and Source Serif are the guide's digital typefaces (p. 28). Both use
 | PDF (`siue-typst`) | Source Sans 3 for headings, Source Serif 4 for the body, both embedded | Arial and Times New Roman (p. 27) |
 | Web (`siue-html`) | Source Sans 3, embedded in the page | Arial, then Helvetica (the web font stack, p. 39) |
 | Charts (`theme_siue()`) | Source Sans 3 where it is installed on the computer | Arial, then the graphics device's own font |
+| Slides and posters (`pptx/`) | Arial, the font of UMC's PowerPoint template | Arial is itself the guide's fallback for presentations and Office files (p. 28) |
 
-`theme_siue()` never stops a plot over a font. Where Source Sans 3 is not installed, it uses Arial and says so once per R session. Source Sans 3 is free at [Google Fonts](https://fonts.google.com/specimen/Source+Sans+3); install it and restart R to use it in charts.
+`theme_siue()` never stops a plot over a font. Where Source Sans 3 is not installed, it uses Arial and says so once per R session. Source Sans 3 is free at [Google Fonts](https://fonts.google.com/specimen/Source+Sans+3); install it and restart R to use it in charts. For a chart that goes on a slide or a poster, set `options(ggsiue.font = "Arial")` so it matches UMC's PowerPoint template.
 
 Base R's `pdf()` device, which `ggsave("plot.pdf")` uses, cannot embed an installed font. There the chart text is drawn in Helvetica. To embed the brand font in a PDF chart, use `ggsave("plot.pdf", device = cairo_pdf)`.
 

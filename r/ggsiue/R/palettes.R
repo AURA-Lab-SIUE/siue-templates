@@ -4,12 +4,18 @@
 #' text cannot.
 #'
 #' `"fill"` (bars, areas, boxes, outlined points) has four colors: SIUE Red,
-#' the darker SIUE presentation gray, Gold, and Gray. Measured with the
-#' 'colorspace' package, the closest pair is 18 CIELAB units apart under
-#' simulated deuteranopia, 26 under protanopia, 32 under tritanopia, and 15 in
-#' grayscale. Gold (2.75:1) and Gray (1.55:1) are below the 3:1 non-text
-#' contrast floor against white (WCAG 2.1 SC 1.4.11), so give filled marks a
-#' black outline.
+#' then three grays from dark to light (the two SIUE presentation grays and
+#' the guide's Gray). Red first and grays after is the order of the charts in
+#' the PowerPoint template from University Marketing and Communications.
+#' Measured with the 'colorspace' package, the closest pair is 26 CIELAB units
+#' apart under simulated deuteranopia, protanopia, and tritanopia alike, and 9
+#' in grayscale, so pair it with shape or pattern. Gray (1.55:1) is below the
+#' 3:1 non-text contrast floor against white (WCAG 2.1 SC 1.4.11), so give
+#' filled marks a black outline.
+#'
+#' Gold is not in either palette. The guide's swatch note keeps it mainly for
+#' mascot work (p. 25), and UMC's own charts do not use it. It stays in
+#' [siue_colors] for a chart that has a reason to use it.
 #'
 #' `"color"` (lines, unfilled points, text) has three colors, each at least
 #' 3:1 against white: SIUE Red (4.67:1) and the two SIUE presentation grays
@@ -32,7 +38,7 @@ siue_pal <- function(type = c("fill", "color")) {
   type <- match.arg(type)
   cols <- switch(type,
     fill  = c(siue_colors[["red"]], siue_grays[["gray_900"]],
-              siue_colors[["gold"]], siue_colors[["gray"]]),
+              siue_grays[["gray_600"]], siue_colors[["gray"]]),
     color = c(siue_colors[["red"]], siue_grays[["gray_900"]],
               siue_grays[["gray_600"]])
   )

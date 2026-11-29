@@ -1,8 +1,8 @@
 #' Discrete color and fill scales
 #'
 #' Use `scale_fill_siue()` for bars, areas, boxes, and filled points, and give
-#' those marks a black outline (`color = "black"`): Gold and Gray are below the
-#' 3:1 non-text contrast floor against white, and the outline keeps each mark's
+#' those marks a black outline (`color = "black"`): Gray is below the 3:1
+#' non-text contrast floor against white, and the outline keeps each mark's
 #' edge visible. Use `scale_color_siue()` for lines, unfilled points, and text;
 #' its three colors each clear 3:1 against white. See [siue_pal()].
 #'

@@ -1,6 +1,6 @@
 Package: ggsiue
 Title: 'ggplot2' Theme and Color Scales in the SIUE Palette
-Version: 0.1.0
+Version: 0.2.0
 Authors@R:
     person("Alex P.", "Leith", , "aleith@siue.edu", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-7330-2153"))
