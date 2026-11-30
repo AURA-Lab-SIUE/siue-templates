@@ -7,10 +7,14 @@ No SIUE artwork is in this repository. Each item below waits on University Marke
 | University signature line in the PDF and web formats | Built as an option that is off by default (`siue-signature:`). It shows a file the user downloads from UMC and adds nothing when unset. | UMC's answer on whether a shared template may show the signature line by default, and whether students may use it on course work. UMC's download page says all parties need UMC's consent to use the signature line and marks, and the guide asks for UMC review of third-party platforms that use SIUE branding (p. 39). |
 | Signature line artwork inside this repository | Not included, and `.gitignore` skips UMC's file names | UMC's consent to redistribute its artwork. The guide says artwork must come directly from UMC, not from another website (p. 11). |
 | AURA Lab lockup | Not included | The lockup UMC is building from the 2026-10-30 intake request (requested for 2026-12-18). It goes in the same slot: `siue-signature:` with the lockup file and `siue-signature-alt:` with its wording. |
-| UMC's PowerPoint template inside this repository | Not included. `pptx/make-deck.R` builds a starter deck from the copy each user downloads from UMC, and leaves UMC's master slides, layouts, and artwork unchanged. | UMC's answer on whether its template, or a starter deck made from it, may be redistributed. Neither the file nor UMC's pages state terms, and the file holds the signature line. |
-| Signature line on the research poster (`pptx/siue-poster-36x48.pptx`) | Not included. The poster is black text on white with one SIUE Red rule and no SIUE artwork. | UMC's answer on what it requires for the signature line on a student research poster, or a UMC poster template. The only SIUE poster file found is ITS Production Services' 2018 sheet, which predates the guide. |
+| Signature line on the research poster (`pptx/siue-poster-36x48.pptx`) | Not included yet. The poster is black text on white with one SIUE Red rule and no SIUE artwork. | UMC's Artwork Review of the version with the signature line. |
 | Quarto slides | Not offered | Quarto needs seven layout names that UMC's template does not have, and UMC's rule is not to modify its master slides |
 | Package and extension names that contain "SIUE" (`ggsiue`, `siue`) | In use | UMC confirmation that a name in plain text does not read as an official UMC product |
+
+## Settled by UMC
+
+- UMC's PowerPoint template is not in this repository and will not be added. UMC asks that users get the template from its website, so that they always have the current version. `pptx/make-deck.R` builds a starter deck from the copy each user downloads, and leaves UMC's master slides, layouts, and artwork unchanged.
+- UMC has no research poster template. It has said that AURA Lab may build one that follows the brand guide and includes the approved signature line.
 
 ## Already compliant, do not revert
 

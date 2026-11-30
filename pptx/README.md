@@ -11,7 +11,7 @@ University Marketing and Communications (UMC) publishes SIUE's PowerPoint templa
 
 Use Option 1. It is the newer file, and the only one changed since the brand guide's 2026-10-05 revision. Both share one color theme and the same 43 layouts.
 
-This repository does not include either file. They hold the University signature line, and the brand guide says SIUE artwork comes directly from UMC (p. 11). Download the file from UMC's page.
+This repository does not include either file. UMC asks that users get the template from its page, so that they always have the current version. Download the file there.
 
 What UMC's template sets:
 
@@ -62,7 +62,7 @@ Quarto writes PowerPoint through pandoc, which looks for seven layouts by name (
 - **Size and columns** follow the 36 by 48 inch sheet from ITS Production Services, which prints student posters ([Student Poster Printing](https://kb.siue.edu/page.php?id=78504)). ITS asks for text of at least 24 points and headings of at least 36 points; the starter uses 32 and 54.
 - **Colors and font** follow the brand guide (p. 25) and UMC's PowerPoint template: Arial, black text on white, white text on Dark Gray heading bars, and one SIUE Red rule under the title. The file's color theme lists SIUE Red and the grays of UMC's PowerPoint theme, so a shape or chart added in PowerPoint starts in those colors.
 - **The title** has room for two lines. A longer title shrinks to fit when you type it in PowerPoint.
-- **No SIUE logo or signature line** is in the file. UMC decides who may use the signature line; see "University signature line" in the main README.
+- **No SIUE logo or signature line** is in the file. UMC decides who may use the signature line; see "University signature line" in the main README. A version with the signature line will be added after UMC's Artwork Review.
 
 Make a chart for the poster 22 inches wide and 14 inches tall, with text as large as the poster's own:
 
