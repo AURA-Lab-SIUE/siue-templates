@@ -13,7 +13,7 @@ No SIUE artwork is in this repository. Each item below waits on University Marke
 
 ## Settled by UMC
 
-- UMC's PowerPoint template is not in this repository and will not be added. UMC asks that users get the template from its website, so that they always have the current version. `pptx/make-deck.R` builds a starter deck from the copy each user downloads, and leaves UMC's master slides, layouts, and artwork unchanged.
+- UMC's PowerPoint template is not in this repository and will not be added. UMC prefers that users get the template from its website, so that they always have the current version. `pptx/make-deck.R` builds a starter deck from the copy each user downloads, and leaves UMC's master slides, layouts, and artwork unchanged.
 - UMC has no research poster template. It has said that AURA Lab may build one that follows the brand guide and includes the approved signature line.
 
 ## Already compliant, do not revert

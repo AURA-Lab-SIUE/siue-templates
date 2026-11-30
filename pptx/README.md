@@ -11,7 +11,7 @@ University Marketing and Communications (UMC) publishes SIUE's PowerPoint templa
 
 Use Option 1. It is the newer file, and the only one changed since the brand guide's 2026-10-05 revision. Both share one color theme and the same 43 layouts.
 
-This repository does not include either file. UMC asks that users get the template from its page, so that they always have the current version. Download the file there.
+This repository does not include either file. UMC prefers that users get the template from its page, so that they always have the current version. Download the file there.
 
 What UMC's template sets:
 
